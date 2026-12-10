@@ -1,0 +1,1939 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Calculadora ML AR - Precios y Ganancias 2026</title>
+  
+  <!-- Meta tags para PWA y experiencia nativa móvil -->
+  <meta name="theme-color" content="#FFE600" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Calculadora ML" />
+  <meta name="description" content="Calculadora de precios, comisiones, costo fijo, envío gratis y ganancias netas para Mercado Libre Argentina 2026." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            ml: {
+              yellow: '#FFE600',
+              yellowDark: '#F5DC00',
+              blue: '#2D3277',
+              lightBlue: '#3483FA',
+              green: '#00A650',
+              bg: '#F5F5F5',
+              text: '#333333',
+              muted: '#666666',
+              orange: '#FF7733'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #EBEBEB;
+      color: #333333;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: contain;
+    }
+    /* Ocultar flechas en inputs numéricos */
+    input[type=number]::-webkit-inner-spin-button, 
+    input[type=number]::-webkit-outer-spin-button { 
+      -webkit-appearance: none; 
+      margin: 0; 
+    }
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+    /* Animaciones suaves */
+    .tab-content {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CCCCCC;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased pb-24 select-none">
+
+  <!-- Contenedor Principal Mobile-First -->
+  <div class="max-w-lg mx-auto min-h-screen bg-[#EBEBEB] shadow-xl relative flex flex-col">
+    
+    <!-- Header Estilo Mercado Libre -->
+    <header class="bg-[#FFE600] text-[#2D3277] px-4 pt-4 pb-3 sticky top-0 z-30 shadow-sm">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-[#2D3277] text-[#FFE600] flex items-center justify-center shadow-sm">
+            <i class="fa-solid fa-calculator text-lg"></i>
+          </div>
+          <div>
+            <h1 class="font-extrabold text-lg leading-tight tracking-tight">Calculadora ML AR</h1>
+            <p class="text-[11px] font-medium text-[#2D3277]/80">Tarifas Argentina • Actualizado 2026</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="openConfigModal()" title="Editar tramos de costo fijo" class="p-2 rounded-lg bg-[#2D3277]/10 hover:bg-[#2D3277]/20 text-[#2D3277] transition active:scale-95">
+            <i class="fa-solid fa-sliders text-sm"></i>
+          </button>
+          <button onclick="switchTab('install')" title="Instalar en celular / APK" class="px-2.5 py-1.5 rounded-lg bg-[#2D3277] text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm active:scale-95 transition">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+            <span>App/APK</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de Navegación Superior (Modo Principal) -->
+      <div class="grid grid-cols-3 gap-1.5 bg-[#2D3277]/10 p-1 rounded-xl mt-3">
+        <button id="nav-calc" onclick="switchTab('calc')" class="nav-btn py-2 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 bg-white text-[#2D3277] shadow-sm">
+          <i class="fa-solid fa-tag"></i> Precio Ideal
+        </button>
+        <button id="nav-sim" onclick="switchTab('sim')" class="nav-btn py-2 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 text-[#2D3277]/80 hover:text-[#2D3277]">
+          <i class="fa-solid fa-chart-pie"></i> Simular Precio
+        </button>
+        <button id="nav-saved" onclick="switchTab('saved')" class="nav-btn py-2 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 text-[#2D3277]/80 hover:text-[#2D3277] relative">
+          <i class="fa-solid fa-bookmark"></i> Guardados
+          <span id="saved-badge" class="hidden bg-[#00A650] text-white text-[10px] px-1.5 py-0.2 rounded-full ml-0.5">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Toast de Notificaciones (Reemplazo elegante de alert) -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-[#2D3277] text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300">
+      <i id="toast-icon" class="fa-solid fa-circle-check text-[#00A650]"></i>
+      <span id="toast-msg">Acción completada</span>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="flex-1 px-3.5 pt-3 pb-6 space-y-3.5">
+
+      <!-- ============================================================== -->
+      <!-- PESTAÑA 1 y 2: CALCULADORA (Comparte motor y formulario fluido) -->
+      <!-- ============================================================== -->
+      <div id="view-calculator" class="tab-content space-y-3.5">
+
+        <!-- Tarjeta de Entrada Principal (Cambia según Calcular Precio vs Simular Venta) -->
+        <section class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 space-y-3.5">
+          
+          <!-- MODO A: CALCULAR PRECIO -->
+          <div id="mode-calc-inputs" class="space-y-3">
+            <div class="grid grid-cols-2 gap-3">
+              <!-- Costo del Producto -->
+              <div>
+                <label class="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1">Costo Producto ($)</label>
+                <div class="relative">
+                  <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 font-bold">$</span>
+                  <input type="number" id="input-cost" value="12000" min="0" step="100" oninput="recalculate()"
+                    class="w-full pl-7 pr-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-base font-bold text-gray-800 focus:outline-none focus:border-[#3483FA] focus:bg-white transition" />
+                </div>
+              </div>
+
+              <!-- Ganancia Deseada -->
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label class="text-[11px] font-bold text-gray-500 uppercase tracking-wider">Ganancia Deseada</label>
+                  <div class="flex bg-gray-100 rounded-md p-0.5 text-[10px] font-bold">
+                    <button type="button" id="margin-type-pct" onclick="setMarginType('pct')" class="px-1.5 py-0.5 rounded bg-white text-[#2D3277] shadow-xs">%</button>
+                    <button type="button" id="margin-type-fixed" onclick="setMarginType('fixed')" class="px-1.5 py-0.5 rounded text-gray-500">$</button>
+                  </div>
+                </div>
+                <div class="relative">
+                  <span id="margin-prefix" class="hidden absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 font-bold">$</span>
+                  <input type="number" id="input-margin" value="30" min="0" step="1" oninput="recalculate()"
+                    class="w-full px-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-base font-bold text-[#00A650] focus:outline-none focus:border-[#00A650] focus:bg-white transition" />
+                  <span id="margin-suffix" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 font-bold">%</span>
+                </div>
+              </div>
+            </div>
+            <p id="margin-helper" class="text-[11px] text-gray-500 flex items-center justify-between bg-gray-50 px-2.5 py-1.5 rounded-lg">
+              <span>Base de margen: <strong>Sobre el Costo (ROI)</strong></span>
+              <button type="button" onclick="toggleMarginBase()" class="text-[#3483FA] font-semibold underline">Cambiar a s/ Venta</button>
+            </p>
+          </div>
+
+          <!-- MODO B: SIMULAR VENTA -->
+          <div id="mode-sim-inputs" class="hidden space-y-3">
+            <div class="flex items-center justify-between bg-blue-50/70 px-2.5 py-1.5 rounded-lg border border-blue-100">
+              <span class="text-[11px] font-semibold text-[#2D3277]">Ingresás el precio como:</span>
+              <div class="flex bg-white rounded-md p-0.5 text-[10px] font-bold shadow-xs">
+                <button type="button" id="sim-price-type-final" onclick="setSimPriceType('final')" class="px-2 py-0.5 rounded bg-[#3483FA] text-white">Precio Final</button>
+                <button type="button" id="sim-price-type-list" onclick="setSimPriceType('list')" class="px-2 py-0.5 rounded text-gray-600">Precio Lista</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <!-- Precio de Publicación -->
+              <div>
+                <label id="sim-price-label" class="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1">Precio Final ($)</label>
+                <div class="relative">
+                  <span class="absolute left-3 top-1/2 -translate-y-1/2 text-[#3483FA] font-bold">$</span>
+                  <input type="number" id="input-pub-price" value="25000" min="0" step="100" oninput="recalculate()"
+                    class="w-full pl-7 pr-3 py-2.5 bg-blue-50/50 border border-blue-200 rounded-xl text-base font-bold text-[#2D3277] focus:outline-none focus:border-[#3483FA] focus:bg-white transition" />
+                </div>
+              </div>
+
+              <!-- Costo del Producto (Opcional para ver ganancia real) -->
+              <div>
+                <label class="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1">Tu Costo ($)</label>
+                <div class="relative">
+                  <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 font-bold">$</span>
+                  <input type="number" id="input-sim-cost" value="12000" min="0" step="100" oninput="recalculate()"
+                    class="w-full pl-7 pr-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-base font-bold text-gray-800 focus:outline-none focus:border-[#3483FA] focus:bg-white transition" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Categoría y Tipo de Publicación / Cuotas -->
+          <!-- Envío Gratis (Switch + Peso + Reputación) -->
+          <div class="pt-2 border-t border-gray-100">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <div class="w-7 h-7 rounded-lg bg-green-50 text-[#00A650] flex items-center justify-center">
+                  <i class="fa-solid fa-truck-fast text-xs"></i>
+                </div>
+                <div>
+                  <span class="text-xs font-bold text-gray-800 block leading-none">Envío Gratis a tu cargo</span>
+                  <span id="shipping-hint" class="text-[10px] text-gray-500">Obligatorio desde $33.000 (precio final)</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="shipping-mode-badge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-50 text-[#3483FA]">Auto</span>
+                <label class="relative inline-flex items-center cursor-pointer">
+                  <input type="checkbox" id="toggle-shipping" onchange="onShippingToggle()" class="sr-only peer">
+                  <div class="w-10 h-5 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#00A650]"></div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Selector de peso del envío y reputación -->
+            <div id="shipping-weight-box" class="hidden mt-2.5 bg-gray-50 p-2.5 rounded-xl border border-gray-200/80 space-y-2">
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[10px] font-bold text-gray-500 mb-1">Peso paquete (tarifa llena):</label>
+                  <select id="select-shipping-cost" onchange="onShippingWeightChange()" class="w-full bg-white border border-gray-200 rounded-lg px-2 py-1 text-xs font-bold text-gray-800 focus:outline-none">
+                    <option value="12380">Hasta 0.3 kg ($12.380)</option>
+                    <option value="15580" selected>0.5 a 1 kg ($15.580)</option>
+                    <option value="16600">1 a 2 kg ($16.600)</option>
+                    <option value="17780">2 a 3 kg ($17.780)</option>
+                    <option value="23580">5 a 8 kg ($23.580)</option>
+                    <option value="custom">Monto personalizado ($)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-gray-500 mb-1">Reputación (Descuento):</label>
+                  <select id="select-reputation" onchange="recalculate()" class="w-full bg-white border border-gray-200 rounded-lg px-2 py-1 text-xs font-bold text-gray-800 focus:outline-none">
+                    <option value="0.50" selected>Verde / Líder (50% desc.)</option>
+                    <option value="0.60">Amarilla (40% desc.)</option>
+                    <option value="1.00">Naranja / Roja (0% desc.)</option>
+                  </select>
+                </div>
+              </div>
+              <div id="custom-shipping-wrapper" class="hidden flex items-center justify-between pt-1">
+                <span class="text-[11px] text-gray-500">Costo envío neto a pagar ($):</span>
+                <input type="number" id="input-custom-shipping" value="7790" min="0" step="100" oninput="recalculate()"
+                  class="w-28 px-2.5 py-1 bg-white border border-gray-300 rounded-lg text-xs font-bold text-right" />
+              </div>
+            </div>
+          </div>
+
+          <!-- ============================================================ -->
+          <!-- MÓDULO NUEVO: PROMOCIONES Y PUBLICIDAD (MERCADO ADS)         -->
+          <!-- ============================================================ -->
+          <div class="pt-2 border-t border-gray-100 space-y-3">
+            
+            <!-- 1. Promociones / Ofertas (Central de Promociones ML) -->
+            <div class="bg-blue-50/40 border border-blue-100/80 rounded-xl p-2.5 space-y-2">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-6 h-6 rounded-lg bg-[#3483FA]/15 text-[#3483FA] flex items-center justify-center text-xs">
+                    <i class="fa-solid fa-percent"></i>
+                  </span>
+                  <div>
+                    <span class="text-xs font-extrabold text-[#2D3277] block leading-none">Promoción / Oferta ML</span>
+                    <span class="text-[10px] text-gray-500">Descuento sobre Precio de Lista</span>
+                  </div>
+                </div>
+                <span id="promo-badge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-gray-200 text-gray-600">Sin oferta (0%)</span>
+              </div>
+
+              <!-- Presets rápidos de Promoción -->
+              <div class="grid grid-cols-6 gap-1">
+                <button type="button" onclick="setPromoPct(0)" data-promo="0" class="promo-chip py-1 rounded-lg text-[11px] font-bold bg-[#3483FA] text-white shadow-xs transition">0%</button>
+                <button type="button" onclick="setPromoPct(5)" data-promo="5" class="promo-chip py-1 rounded-lg text-[11px] font-bold bg-white text-gray-700 border border-gray-200 transition">5%</button>
+                <button type="button" onclick="setPromoPct(10)" data-promo="10" class="promo-chip py-1 rounded-lg text-[11px] font-bold bg-white text-gray-700 border border-gray-200 transition">10%</button>
+                <button type="button" onclick="setPromoPct(15)" data-promo="15" class="promo-chip py-1 rounded-lg text-[11px] font-bold bg-white text-gray-700 border border-gray-200 transition">15%</button>
+                <button type="button" onclick="setPromoPct(20)" data-promo="20" class="promo-chip py-1 rounded-lg text-[11px] font-bold bg-white text-gray-700 border border-gray-200 transition">20%</button>
+                <div class="relative">
+                  <input type="number" id="input-promo-pct" value="0" min="0" max="80" step="1" oninput="onPromoInput()" placeholder="%"
+                    class="w-full h-full px-1.5 py-1 bg-white border border-gray-200 rounded-lg text-[11px] font-extrabold text-center text-[#3483FA] focus:outline-none focus:border-[#3483FA]" />
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Publicidad (Mercado Ads / Product Ads) -->
+            <div class="bg-purple-50/40 border border-purple-100/80 rounded-xl p-2.5 space-y-2">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center text-xs">
+                    <i class="fa-solid fa-bullhorn"></i>
+                  </span>
+                  <div>
+                    <span class="text-xs font-extrabold text-gray-800 block leading-none">Publicidad (Mercado Ads)</span>
+                    <span class="text-[10px] text-gray-500">ACOS % sobre venta o CPA fijo ($)</span>
+                  </div>
+                </div>
+                <!-- Selector % ACOS vs $ Fijo -->
+                <div class="flex bg-white border border-purple-200 rounded-lg p-0.5 text-[10px] font-bold">
+                  <button type="button" id="ads-mode-pct" onclick="setAdsMode('pct')" class="px-2 py-0.5 rounded bg-purple-600 text-white">% ACOS</button>
+                  <button type="button" id="ads-mode-fixed" onclick="setAdsMode('fixed')" class="px-2 py-0.5 rounded text-gray-600">$ Fijo</button>
+                </div>
+              </div>
+
+              <!-- Presets rápidos % ACOS -->
+              <div id="ads-pct-controls" class="grid grid-cols-6 gap-1">
+                <button type="button" onclick="setAdsPct(0)" data-ads="0" class="ads-chip py-1 rounded-lg text-[11px] font-bold bg-purple-600 text-white shadow-xs transition">0%</button>
+                <button type="button" onclick="setAdsPct(3)" data-ads="3" class="ads-chip py-1 rounded-lg text-[11px] font-bold bg-white text-gray-700 border border-gray-200 transition">3%</button>
+                <button type="button" onclick="setAdsPct(5)" data-ads="5" class="ads-chip py-1 rounded-lg text-[11px] font-bold bg-white text-gray-700 border border-gray-200 transition">5%</button>
+                <button type="button" onclick="setAdsPct(8)" data-ads="8" class="ads-chip py-1 rounded-lg text-[11px] font-bold bg-white text-gray-700 border border-gray-200 transition">8%</button>
+                <button type="button" onclick="setAdsPct(12)" data-ads="12" class="ads-chip py-1 rounded-lg text-[11px] font-bold bg-white text-gray-700 border border-gray-200 transition">12%</button>
+                <div class="relative">
+                  <input type="number" id="input-ads-pct" value="0" min="0" max="60" step="0.5" oninput="onAdsPctInput()" placeholder="%"
+                    class="w-full h-full px-1.5 py-1 bg-white border border-gray-200 rounded-lg text-[11px] font-extrabold text-center text-purple-700 focus:outline-none focus:border-purple-600" />
+                </div>
+              </div>
+
+              <!-- Input CPA Fijo en ARS -->
+              <div id="ads-fixed-controls" class="hidden flex items-center justify-between gap-2 bg-white p-2 rounded-lg border border-purple-100">
+                <span class="text-[11px] font-semibold text-gray-600">Costo Ads por venta (CPA):</span>
+                <div class="relative w-32">
+                  <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-purple-600 font-bold text-xs">$</span>
+                  <input type="number" id="input-ads-fixed" value="1500" min="0" step="100" oninput="recalculate()"
+                    class="w-full pl-6 pr-2.5 py-1 bg-purple-50/40 border border-purple-200 rounded-lg text-xs font-extrabold text-right text-purple-800 focus:outline-none" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Acordeón: Impuestos, Retenciones y Embalaje -->
+          <div class="pt-1 border-t border-gray-100">
+            <button type="button" onclick="toggleAdvanced()" class="w-full flex items-center justify-between py-1 text-xs font-bold text-[#3483FA]">
+              <span class="flex items-center gap-1.5"><i class="fa-solid fa-receipt"></i> Impuestos, Retenciones y Embalaje</span>
+              <i id="adv-chevron" class="fa-solid fa-chevron-down text-[10px] transition-transform"></i>
+            </button>
+            
+            <div id="advanced-panel" class="hidden pt-2.5 space-y-2.5">
+              <!-- Condición Fiscal -->
+              <div>
+                <label class="block text-[11px] font-bold text-gray-500 mb-1">Condición Fiscal / Retenciones</label>
+                <select id="select-tax-regime" onchange="onTaxRegimeChange()" class="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs font-semibold text-gray-800">
+                  <option value="0">Monotributista (IVA incluido en comisión ML - 0% extra)</option>
+                  <option value="3.5">Resp. Inscripto / Ret. IIBB + Perc. IVA (3.5%)</option>
+                  <option value="5.0">Resp. Inscripto + Alto Riesgo IIBB (5.0%)</option>
+                  <option value="custom">Porcentaje retenciones manual (%)</option>
+                </select>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[10px] font-bold text-gray-500 mb-1">Retenc. IIBB / Imp. (%)</label>
+                  <input type="number" id="input-tax-pct" value="0" min="0" max="40" step="0.1" oninput="recalculate()"
+                    class="w-full px-2.5 py-1.5 bg-gray-50 border border-gray-200 rounded-lg text-xs font-bold text-gray-800" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-gray-500 mb-1">Embalaje / Insumos ($)</label>
+                  <input type="number" id="input-packaging" value="0" min="0" step="50" oninput="recalculate()"
+                    class="w-full px-2.5 py-1.5 bg-gray-50 border border-gray-200 rounded-lg text-xs font-bold text-gray-800" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- ALERTA INTELIGENTE DE TRAMOS (2026)                            -->
+        <!-- ============================================================== -->
+        <div id="smart-alert" class="hidden rounded-2xl p-3.5 bg-amber-50 border border-amber-300 shadow-xs space-y-2">
+          <div class="flex items-start gap-2.5">
+            <div class="w-7 h-7 rounded-full bg-amber-400/30 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
+              <i class="fa-solid fa-lightbulb text-sm"></i>
+            </div>
+            <div class="flex-1">
+              <h4 class="text-xs font-extrabold text-amber-900">¡Optimización de Tramo Detectada!</h4>
+              <p id="smart-alert-text" class="text-[11px] text-amber-800 leading-relaxed mt-0.5"></p>
+              <button type="button" id="smart-alert-btn" onclick="applySmartOptimization()" class="mt-2 px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white text-[11px] font-bold rounded-lg shadow-xs transition active:scale-95">
+                Aplicar precio óptimo
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- TARJETA DE RESULTADOS Y DESGLOSE VISUAL                        -->
+        <!-- ============================================================== -->
+        <section class="bg-white rounded-2xl p-4 shadow-md border border-gray-100 space-y-4">
+          
+          <!-- Encabezado de Resultado Principal (Con Precio Lista + Precio Final) -->
+          <div class="flex items-start justify-between gap-2 pb-3 border-b border-gray-100">
+            <div class="space-y-1">
+              <!-- Bloque Precio de Lista (Tachado) visible cuando hay promoción activa -->
+              <div id="res-list-price-box" class="hidden flex items-center gap-2">
+                <span class="text-[11px] font-semibold text-gray-400">Precio de Lista:</span>
+                <span id="res-list-price" class="text-sm font-bold text-gray-400 line-through">$0</span>
+                <span id="res-promo-tag" class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-[#00A650]/15 text-[#00A650]">-10% OFF</span>
+              </div>
+
+              <span id="res-main-label" class="block text-[11px] font-bold text-gray-500 uppercase tracking-wider">Precio Final al Comprador</span>
+              <div class="flex items-baseline gap-2">
+                <span id="res-pub-price" class="text-3xl font-extrabold text-[#2D3277] tracking-tight">$0</span>
+              </div>
+              <span id="res-effective-rate" class="block text-[11px] font-medium text-gray-500">Comisión total ML: 14.5%</span>
+            </div>
+
+            <div class="flex flex-col gap-1.5 shrink-0">
+              <button type="button" onclick="copySuggestedPrice()" class="px-3.5 py-2 rounded-xl bg-[#FFE600] hover:bg-[#F5DC00] text-[#2D3277] font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition">
+                <i class="fa-regular fa-copy"></i> <span id="copy-btn-text">Copiar</span>
+              </button>
+              <button type="button" onclick="openSaveModal()" class="px-3.5 py-1.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-[11px] flex items-center justify-center gap-1.5 active:scale-95 transition">
+                <i class="fa-regular fa-bookmark"></i> Guardar
+              </button>
+            </div>
+          </div>
+
+          <!-- KPIs de Ganancia Neta y Rentabilidad -->
+          <div class="grid grid-cols-3 gap-2">
+            <div class="bg-green-50/80 border border-green-100 rounded-xl p-2.5 text-center">
+              <span class="block text-[10px] font-bold text-green-700 uppercase">Ganancia Neta</span>
+              <span id="res-net-profit" class="block text-base font-extrabold text-[#00A650] mt-0.5">$0</span>
+            </div>
+            <div class="bg-blue-50/70 border border-blue-100 rounded-xl p-2.5 text-center">
+              <span class="block text-[10px] font-bold text-[#2D3277] uppercase">Margen s/ Venta</span>
+              <span id="res-margin-sale" class="block text-base font-extrabold text-[#2D3277] mt-0.5">0%</span>
+            </div>
+            <div class="bg-gray-50 border border-gray-200/70 rounded-xl p-2.5 text-center">
+              <span class="block text-[10px] font-bold text-gray-600 uppercase">ROI s/ Costo</span>
+              <span id="res-roi-cost" class="block text-base font-extrabold text-gray-800 mt-0.5">0%</span>
+            </div>
+          </div>
+
+          <!-- Gráfico de Barras Apiladas (Distribución del Precio Final) -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-[11px] font-bold text-gray-600">
+              <span>Distribución del precio final</span>
+              <span id="res-payout-label" class="text-[#3483FA]">Recibís en cuenta: $0</span>
+            </div>
+            <div class="w-full h-4 bg-gray-100 rounded-full overflow-hidden flex shadow-inner">
+              <div id="bar-cost" style="width: 35%" class="bg-slate-600 h-full transition-all duration-300" title="Costo producto"></div>
+              <div id="bar-commission" style="width: 20%" class="bg-[#FFE600] h-full transition-all duration-300" title="Comisión ML + Cuotas"></div>
+              <div id="bar-fixed-ship" style="width: 15%" class="bg-orange-400 h-full transition-all duration-300" title="Costo fijo y envío"></div>
+              <div id="bar-ads" style="width: 5%" class="bg-purple-600 h-full transition-all duration-300" title="Publicidad Mercado Ads"></div>
+              <div id="bar-taxes" style="width: 5%" class="bg-pink-500 h-full transition-all duration-300" title="Impuestos / Retenciones"></div>
+              <div id="bar-profit" style="width: 20%" class="bg-[#00A650] h-full transition-all duration-300" title="Ganancia neta"></div>
+            </div>
+            <!-- Leyenda compacta -->
+            <div class="flex flex-wrap gap-x-3 gap-y-1 text-[10px] font-semibold text-gray-500 pt-0.5">
+              <span class="flex items-center gap-1"><i class="w-2 h-2 rounded-full bg-slate-600 inline-block"></i> Costo</span>
+              <span class="flex items-center gap-1"><i class="w-2 h-2 rounded-full bg-[#FFE600] inline-block"></i> Comisión</span>
+              <span class="flex items-center gap-1"><i class="w-2 h-2 rounded-full bg-orange-400 inline-block"></i> Fijo/Envío</span>
+              <span class="flex items-center gap-1"><i class="w-2 h-2 rounded-full bg-purple-600 inline-block"></i> Ads</span>
+              <span class="flex items-center gap-1"><i class="w-2 h-2 rounded-full bg-pink-500 inline-block"></i> Imp.</span>
+              <span class="flex items-center gap-1"><i class="w-2 h-2 rounded-full bg-[#00A650] inline-block"></i> Ganancia</span>
+            </div>
+          </div>
+
+          <!-- Desglose Detallado Pesos por Pesos -->
+          <div class="bg-gray-50 rounded-xl p-3 space-y-2 text-xs border border-gray-100">
+            <div id="det-list-price-row" class="hidden flex justify-between items-center text-gray-500">
+              <span>Precio de Lista (Tachado)</span>
+              <span id="det-list-price" class="font-semibold line-through">$0</span>
+            </div>
+            <div id="det-promo-discount-row" class="hidden flex justify-between items-center text-[#3483FA]">
+              <span id="det-promo-label">Descuento Promoción (0%)</span>
+              <span id="det-promo-discount" class="font-semibold">-$0</span>
+            </div>
+            <div class="flex justify-between items-center text-gray-700 font-semibold">
+              <span>Precio Final al Comprador (Base cálculo)</span>
+              <span id="det-price" class="font-extrabold text-gray-900">$0</span>
+            </div>
+            <div class="flex justify-between items-center text-red-600">
+              <span id="det-comm-label">Comisión ML + Cuotas (14.5%)</span>
+              <span id="det-comm" class="font-semibold">-$0</span>
+            </div>
+            <div class="flex justify-between items-center text-red-600">
+              <span id="det-fixed-label">Costo fijo por unidad (Tramo 2026)</span>
+              <span id="det-fixed" class="font-semibold">-$0</span>
+            </div>
+            <div id="det-shipping-row" class="flex justify-between items-center text-red-600">
+              <span id="det-shipping-label">Costo envío gratis (Mercado Envíos)</span>
+              <span id="det-shipping" class="font-semibold">-$0</span>
+            </div>
+            <div id="det-ads-row" class="hidden flex justify-between items-center text-purple-700">
+              <span id="det-ads-label">Publicidad Mercado Ads (0%)</span>
+              <span id="det-ads" class="font-semibold">-$0</span>
+            </div>
+            <div id="det-taxes-row" class="hidden flex justify-between items-center text-pink-700">
+              <span id="det-taxes-label">Retenciones / Impuestos (0%)</span>
+              <span id="det-taxes" class="font-semibold">-$0</span>
+            </div>
+            <div class="pt-1.5 border-t border-gray-200 flex justify-between items-center font-bold text-[#2D3277]">
+              <span>Dinero liberado en Mercado Pago</span>
+              <span id="det-payout">$0</span>
+            </div>
+            <div class="flex justify-between items-center text-gray-600">
+              <span>Costo producto + embalaje</span>
+              <span id="det-cost" class="font-semibold">-$0</span>
+            </div>
+            <div class="pt-1.5 border-t border-gray-200 flex justify-between items-center text-sm font-extrabold text-[#00A650]">
+              <span>Ganancia Neta Real en Mano</span>
+              <span id="det-profit">$0</span>
+            </div>
+          </div>
+
+        </section>
+      </div>
+
+      <!-- ============================================================== -->
+      <!-- PESTAÑA 3: HISTORIAL Y SIMULACIONES GUARDADAS                   -->
+      <!-- ============================================================== -->
+      <div id="view-saved" class="hidden tab-content space-y-3.5">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-extrabold text-[#2D3277]">Productos Guardados</h2>
+            <p class="text-xs text-gray-500">Compará tus cálculos y cargalos con un toque</p>
+          </div>
+          <button onclick="clearAllSaved()" id="btn-clear-saved" class="hidden text-xs font-bold text-red-500 hover:bg-red-50 px-2.5 py-1.5 rounded-lg transition">
+            Borrar todo
+          </button>
+        </div>
+
+        <div id="saved-list" class="space-y-2.5">
+          <!-- Renderizado dinámico por JS -->
+        </div>
+      </div>
+
+      <!-- ============================================================== -->
+      <!-- PESTAÑA 4: GUÍA DE INSTALACIÓN MÓVIL Y CONVERSIÓN A APK        -->
+      <!-- ============================================================== -->
+      <div id="view-install" class="hidden tab-content space-y-3.5">
+        <div class="bg-[#2D3277] text-white rounded-2xl p-4 shadow-md space-y-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-xl bg-[#FFE600] text-[#2D3277] flex items-center justify-center text-xl font-bold">
+              <i class="fa-brands fa-android"></i>
+            </div>
+            <div>
+              <h2 class="text-base font-extrabold">Instalá la App en tu Celular</h2>
+              <p class="text-xs text-blue-200">Funciona sin internet y como aplicación nativa</p>
+            </div>
+          </div>
+          <!-- Botón de instalación nativa PWA si el navegador lo soporta -->
+          <button id="btn-native-install" onclick="triggerNativeInstall()" class="hidden w-full mt-2 py-2.5 bg-[#00A650] hover:bg-green-600 text-white font-extrabold text-xs rounded-xl shadow-md flex items-center justify-center gap-2 transition">
+            <i class="fa-solid fa-download"></i> Instalar App Ahora (1 Clic)
+          </button>
+        </div>
+
+        <!-- Opción 1: Instalación directa PWA (Recomendada y gratuita) -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-green-100 text-[#00A650] text-[10px] font-extrabold uppercase">Método 1 • Rápido</span>
+            <h3 class="text-sm font-extrabold text-gray-800">Instalar desde el Navegador (Android / iOS)</h3>
+          </div>
+          
+          <div class="space-y-2.5 text-xs text-gray-600">
+            <div class="p-2.5 bg-gray-50 rounded-xl border border-gray-100">
+              <p class="font-bold text-gray-800 mb-1"><i class="fa-brands fa-chrome text-[#3483FA] mr-1"></i> En Android (Google Chrome):</p>
+              <ol class="list-decimal list-inside space-y-1 text-[11px]">
+                <li>Tocá el menú de los <strong>3 puntos (⋮)</strong> arriba a la derecha.</li>
+                <li>Seleccioná <strong>"Agregar a la pantalla principal"</strong> o <strong>"Instalar aplicación"</strong>.</li>
+                <li>Confirmá tocando <strong>Instalar</strong>. ¡Listo! Ya tenés el ícono en tu celular.</li>
+              </ol>
+            </div>
+
+            <div class="p-2.5 bg-gray-50 rounded-xl border border-gray-100">
+              <p class="font-bold text-gray-800 mb-1"><i class="fa-brands fa-apple text-gray-800 mr-1"></i> En iPhone (Safari):</p>
+              <ol class="list-decimal list-inside space-y-1 text-[11px]">
+                <li>Tocá el botón <strong>Compartir</strong> (cuadrado con flecha hacia arriba abajo).</li>
+                <li>Deslizá y elegí <strong>"Agregar a inicio"</strong>.</li>
+                <li>Tocá <strong>Agregar</strong> arriba a la derecha.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- Opción 2: Generar archivo .APK instalable -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-blue-100 text-[#2D3277] text-[10px] font-extrabold uppercase">Método 2 • Archivo .APK</span>
+            <h3 class="text-sm font-extrabold text-gray-800">Cómo convertirla en archivo .APK gratis</h3>
+          </div>
+          <p class="text-[11px] text-gray-600 leading-relaxed">
+            Si necesitás el archivo <strong>.apk</strong> para compartirlo por WhatsApp o instalarlo manualmente en Android:
+          </p>
+          <ol class="list-decimal list-inside space-y-1.5 text-[11px] text-gray-700 bg-gray-50 p-3 rounded-xl border border-gray-100">
+            <li>Descargá el código fuente de esta app tocando el botón de abajo.</li>
+            <li>Subilo gratis a <strong>GitHub Pages</strong>, <strong>Netlify Drop</strong> o <strong>Vercel</strong> para obtener tu enlace web (URL).</li>
+            <li>Ingresá en <strong>pwabuilder.com</strong> o <strong>appsgeyser.com</strong>, pegá tu enlace y descargá el paquete <strong>Android .APK</strong> generado automáticamente.</li>
+          </ol>
+          <button onclick="downloadStandaloneHTML()" class="w-full py-2.5 bg-[#2D3277] hover:bg-[#1f2359] text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2 shadow-sm active:scale-95 transition">
+            <i class="fa-solid fa-file-code"></i> Descargar Archivo HTML Completo
+          </button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- MODAL: GUARDAR SIMULACIÓN                                      -->
+  <!-- ============================================================== -->
+  <div id="modal-save" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl w-full max-w-sm p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-[#2D3277]">Guardar Simulación</h3>
+        <button onclick="closeSaveModal()" class="text-gray-400 hover:text-gray-600 p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-gray-600 mb-1">Nombre del producto o publicación</label>
+        <input type="text" id="save-product-name" placeholder="Ej: Auriculares Bluetooth Pro" 
+          class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-300 rounded-xl text-sm font-semibold focus:outline-none focus:border-[#3483FA]" />
+      </div>
+      <div class="flex gap-2 pt-1">
+        <button onclick="closeSaveModal()" class="flex-1 py-2.5 bg-gray-100 text-gray-700 font-bold text-xs rounded-xl">Cancelar</button>
+        <button onclick="confirmSaveSimulation()" class="flex-1 py-2.5 bg-[#00A650] text-white font-bold text-xs rounded-xl shadow-sm">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- MODAL: AJUSTES AVANZADOS DE TRAMOS 2026                        -->
+  <!-- ============================================================== -->
+  <div id="modal-config" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl w-full max-w-sm p-5 shadow-2xl space-y-3.5">
+      <div class="flex items-center justify-between border-b border-gray-100 pb-2.5">
+        <div>
+          <h3 class="text-base font-extrabold text-[#2D3277]">Tramos Costo Fijo (2026)</h3>
+          <p class="text-[11px] text-gray-500">Editables si Mercado Libre actualiza tarifas</p>
+        </div>
+        <button onclick="closeConfigModal()" class="text-gray-400 hover:text-gray-600 p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+
+      <div class="space-y-2.5 text-xs">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-semibold text-gray-700">$15.000 a $24.999:</span>
+          <div class="relative w-28">
+            <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400 font-bold">$</span>
+            <input type="number" id="cfg-tier2" value="2740" class="w-full pl-6 pr-2 py-1.5 bg-gray-50 border border-gray-200 rounded-lg font-bold text-right" />
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-semibold text-gray-700">$25.000 a $32.999:</span>
+          <div class="relative w-28">
+            <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400 font-bold">$</span>
+            <input type="number" id="cfg-tier3" value="3320" class="w-full pl-6 pr-2 py-1.5 bg-gray-50 border border-gray-200 rounded-lg font-bold text-right" />
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-semibold text-gray-700">Umbral Envío Gratis:</span>
+          <div class="relative w-28">
+            <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400 font-bold">$</span>
+            <input type="number" id="cfg-threshold" value="33000" class="w-full pl-6 pr-2 py-1.5 bg-gray-50 border border-gray-200 rounded-lg font-bold text-right" />
+          </div>
+        </div>
+      </div>
+
+      <div class="flex gap-2 pt-2">
+        <button onclick="resetDefaultTiers()" class="px-3 py-2 bg-gray-100 text-gray-600 font-bold text-xs rounded-xl">Restaurar 2026</button>
+        <button onclick="saveConfigTiers()" class="flex-1 py-2 bg-[#2D3277] text-white font-bold text-xs rounded-xl shadow-sm">Aplicar Cambios</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- LÓGICA JAVASCRIPT Y MOTOR DE CÁLCULO MERCADO LIBRE AR 2026     -->
+  <!-- ============================================================== -->
+  <script>
+    // Estado global de la aplicación
+    const state = {
+      activeTab: 'calc', // 'calc' | 'sim' | 'saved' | 'install'
+      simPriceType: 'final', // 'final' | 'list'
+      marginType: 'pct', // 'pct' | 'fixed'
+      marginBase: 'cost', // 'cost' (ROI) | 'sale' (Margen sobre venta)
+      adsMode: 'pct', // 'pct' (% ACOS) | 'fixed' (CPA fijo en $)
+      shippingOverride: null, // null = automático (>=33000), true = forzar sí, false = forzar no
+      tiers: {
+        t1Max: 14999,
+        t1Fee: 1330,
+        t2Max: 24999,
+        t2Fee: 2740,
+        t3Max: 32999,
+        t3Fee: 3320,
+        freeShippingThreshold: 33000
+      },
+      lastResult: null,
+      smartSuggestionPrice: null,
+      deferredInstallPrompt: null
+    };
+
+    // Formateador de moneda Argentina ($ 12.345)
+    const formatARS = (num) => {
+      if (isNaN(num) || !isFinite(num)) return '$0';
+      return '$' + Math.round(num).toLocaleString('es-AR');
+    };
+
+    // Inicialización al cargar
+    window.addEventListener('DOMContentLoaded', () => {
+      initPWA();
+      loadSavedTiers();
+      renderSavedList();
+      recalculate();
+    });
+
+    // ================================================================
+    // 1. SOPORTE PWA DINÁMICO (MANIFEST + ICONO SVG + SERVICE WORKER)
+    // ================================================================
+    function initPWA() {
+      // Icono SVG embebido para el manifest
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+        <rect width="512" height="512" rx="110" fill="#FFE600"/>
+        <rect x="96" y="76" width="320" height="360" rx="44" fill="#2D3277"/>
+        <rect x="136" y="116" width="240" height="84" rx="16" fill="#00A650"/>
+        <text x="355" y="176" font-family="sans-serif" font-size="52" font-weight="bold" fill="#FFFFFF" text-anchor="end">$ ML</text>
+        <circle cx="176" cy="256" r="24" fill="#FFE600"/>
+        <circle cx="256" cy="256" r="24" fill="#FFFFFF"/>
+        <circle cx="336" cy="256" r="24" fill="#FFFFFF"/>
+        <circle cx="176" cy="326" r="24" fill="#FFFFFF"/>
+        <circle cx="256" cy="326" r="24" fill="#FFFFFF"/>
+        <circle cx="336" cy="326" r="24" fill="#00A650"/>
+        <rect x="152" y="376" width="208" height="32" rx="16" fill="#FFE600"/>
+      </svg>`;
+      const iconUrl = 'data:image/svg+xml;base64,' + btoa(svgIcon);
+
+      // Apple touch icon
+      const appleLink = document.createElement('link');
+      appleLink.rel = 'apple-touch-icon';
+      appleLink.href = iconUrl;
+      document.head.appendChild(appleLink);
+
+      // Web App Manifest dinámico
+      const manifest = {
+        name: 'Calculadora ML AR - Precios 2026',
+        short_name: 'Calculadora ML',
+        description: 'Calculá precios de publicación y ganancias netas en Mercado Libre Argentina.',
+        start_url: window.location.href,
+        display: 'standalone',
+        background_color: '#F5F5F5',
+        theme_color: '#FFE600',
+        orientation: 'portrait',
+        icons: [
+          { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+          { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+        ]
+      };
+
+      const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+      const manifestURL = URL.createObjectURL(manifestBlob);
+      const linkManifest = document.createElement('link');
+      linkManifest.rel = 'manifest';
+      linkManifest.href = manifestURL;
+      document.head.appendChild(linkManifest);
+
+      // Capturar evento de instalación nativa del navegador
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        state.deferredInstallPrompt = e;
+        const btn = document.getElementById('btn-native-install');
+        if (btn) btn.classList.remove('hidden');
+      });
+    }
+
+    async function triggerNativeInstall() {
+      if (!state.deferredInstallPrompt) {
+        showToast('Usá el menú de tu navegador: "Agregar a pantalla principal"', 'info');
+        return;
+      }
+      state.deferredInstallPrompt.prompt();
+      const { outcome } = await state.deferredInstallPrompt.userChoice;
+      if (outcome === 'accepted') {
+        showToast('¡Instalando Calculadora ML AR!', 'success');
+      }
+      state.deferredInstallPrompt = null;
+    }
+
+    // ================================================================
+    // 2. NAVEGACIÓN Y CONTROLES DE UI
+    // ================================================================
+    function switchTab(tab) {
+      state.activeTab = tab;
+      
+      // Resetear estilos de botones de navegación
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('bg-white', 'text-[#2D3277]', 'shadow-sm');
+        btn.classList.add('text-[#2D3277]/80');
+      });
+
+      const activeBtn = document.getElementById(`nav-${tab}`);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-white', 'text-[#2D3277]', 'shadow-sm');
+        activeBtn.classList.remove('text-[#2D3277]/80');
+      }
+
+      // Mostrar/Ocultar vistas
+      const viewCalc = document.getElementById('view-calculator');
+      const viewSaved = document.getElementById('view-saved');
+      const viewInstall = document.getElementById('view-install');
+
+      viewCalc.classList.add('hidden');
+      viewSaved.classList.add('hidden');
+      viewInstall.classList.add('hidden');
+
+      if (tab === 'calc' || tab === 'sim') {
+        viewCalc.classList.remove('hidden');
+        const isCalc = tab === 'calc';
+        document.getElementById('mode-calc-inputs').classList.toggle('hidden', !isCalc);
+        document.getElementById('mode-sim-inputs').classList.toggle('hidden', isCalc);
+        document.getElementById('res-main-label').textContent = isCalc 
+          ? 'Precio Final Ideal (al Comprador)' 
+          : 'Precio Final Analizado';
+        recalculate();
+      } else if (tab === 'saved') {
+        viewSaved.classList.remove('hidden');
+        renderSavedList();
+      } else if (tab === 'install') {
+        viewInstall.classList.remove('hidden');
+      }
+    }
+
+    function setSimPriceType(type) {
+      state.simPriceType = type;
+      const btnFinal = document.getElementById('sim-price-type-final');
+      const btnList = document.getElementById('sim-price-type-list');
+      const label = document.getElementById('sim-price-label');
+
+      if (type === 'final') {
+        btnFinal.className = 'px-2 py-0.5 rounded bg-[#3483FA] text-white';
+        btnList.className = 'px-2 py-0.5 rounded text-gray-600';
+        label.textContent = 'Precio Final ($)';
+      } else {
+        btnList.className = 'px-2 py-0.5 rounded bg-[#3483FA] text-white';
+        btnFinal.className = 'px-2 py-0.5 rounded text-gray-600';
+        label.textContent = 'Precio de Lista ($)';
+      }
+      recalculate();
+    }
+
+    function setPromoPct(pct) {
+      document.getElementById('input-promo-pct').value = pct;
+      updatePromoUI(pct);
+      recalculate();
+    }
+
+    function onPromoInput() {
+      const val = Math.min(85, Math.max(0, parseFloat(document.getElementById('input-promo-pct').value) || 0));
+      updatePromoUI(val);
+      recalculate();
+    }
+
+    function updatePromoUI(pct) {
+      document.querySelectorAll('.promo-chip').forEach(btn => {
+        const chipVal = parseFloat(btn.getAttribute('data-promo'));
+        if (chipVal === pct) {
+          btn.className = 'promo-chip py-1 rounded-lg text-[11px] font-bold bg-[#3483FA] text-white shadow-xs transition';
+        } else {
+          btn.className = 'promo-chip py-1 rounded-lg text-[11px] font-bold bg-white text-gray-700 border border-gray-200 transition';
+        }
+      });
+
+      const badge = document.getElementById('promo-badge');
+      if (pct > 0) {
+        badge.textContent = `-${pct}% OFF activo`;
+        badge.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#00A650] text-white';
+      } else {
+        badge.textContent = 'Sin oferta (0%)';
+        badge.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-gray-200 text-gray-600';
+      }
+    }
+
+    function setAdsMode(mode) {
+      state.adsMode = mode;
+      const btnPct = document.getElementById('ads-mode-pct');
+      const btnFixed = document.getElementById('ads-mode-fixed');
+      const pctBox = document.getElementById('ads-pct-controls');
+      const fixedBox = document.getElementById('ads-fixed-controls');
+
+      if (mode === 'pct') {
+        btnPct.className = 'px-2 py-0.5 rounded bg-purple-600 text-white';
+        btnFixed.className = 'px-2 py-0.5 rounded text-gray-600';
+        pctBox.classList.remove('hidden');
+        fixedBox.classList.add('hidden');
+      } else {
+        btnFixed.className = 'px-2 py-0.5 rounded bg-purple-600 text-white';
+        btnPct.className = 'px-2 py-0.5 rounded text-gray-600';
+        pctBox.classList.add('hidden');
+        fixedBox.classList.remove('hidden');
+      }
+      recalculate();
+    }
+
+    function setAdsPct(pct) {
+      document.getElementById('input-ads-pct').value = pct;
+      updateAdsUI(pct);
+      recalculate();
+    }
+
+    function onAdsPctInput() {
+      const val = Math.min(80, Math.max(0, parseFloat(document.getElementById('input-ads-pct').value) || 0));
+      updateAdsUI(val);
+      recalculate();
+    }
+
+    function updateAdsUI(pct) {
+      document.querySelectorAll('.ads-chip').forEach(btn => {
+        const chipVal = parseFloat(btn.getAttribute('data-ads'));
+        if (chipVal === pct) {
+          btn.className = 'ads-chip py-1 rounded-lg text-[11px] font-bold bg-purple-600 text-white shadow-xs transition';
+        } else {
+          btn.className = 'ads-chip py-1 rounded-lg text-[11px] font-bold bg-white text-gray-700 border border-gray-200 transition';
+        }
+      });
+    }
+
+    function setMarginType(type) {
+      state.marginType = type;
+      const btnPct = document.getElementById('margin-type-pct');
+      const btnFixed = document.getElementById('margin-type-fixed');
+      const prefix = document.getElementById('margin-prefix');
+      const suffix = document.getElementById('margin-suffix');
+      const input = document.getElementById('input-margin');
+      const helper = document.getElementById('margin-helper');
+
+      if (type === 'pct') {
+        btnPct.className = 'px-1.5 py-0.5 rounded bg-white text-[#2D3277] shadow-xs';
+        btnFixed.className = 'px-1.5 py-0.5 rounded text-gray-500';
+        prefix.classList.add('hidden');
+        suffix.classList.remove('hidden');
+        input.classList.remove('pl-7');
+        input.classList.add('px-3');
+        if (parseFloat(input.value) > 500) input.value = 30;
+        helper.classList.remove('hidden');
+      } else {
+        btnFixed.className = 'px-1.5 py-0.5 rounded bg-white text-[#2D3277] shadow-xs';
+        btnPct.className = 'px-1.5 py-0.5 rounded text-gray-500';
+        prefix.classList.remove('hidden');
+        suffix.classList.add('hidden');
+        input.classList.remove('px-3');
+        input.classList.add('pl-7');
+        if (parseFloat(input.value) <= 100) input.value = 5000;
+        helper.classList.add('hidden');
+      }
+      recalculate();
+    }
+
+    function toggleMarginBase() {
+      state.marginBase = state.marginBase === 'cost' ? 'sale' : 'cost';
+      const helper = document.getElementById('margin-helper');
+      if (state.marginBase === 'cost') {
+        helper.innerHTML = `<span>Base de margen: <strong>Sobre el Costo (ROI)</strong></span>
+          <button type="button" onclick="toggleMarginBase()" class="text-[#3483FA] font-semibold underline">Cambiar a s/ Venta</button>`;
+      } else {
+        helper.innerHTML = `<span>Base de margen: <strong>Sobre Precio Venta</strong></span>
+          <button type="button" onclick="toggleMarginBase()" class="text-[#3483FA] font-semibold underline">Cambiar a s/ Costo</button>`;
+      }
+      recalculate();
+    }
+
+    function onCategoryChange() {
+      const sel = document.getElementById('select-category');
+      const customWrap = document.getElementById('custom-cat-wrapper');
+      customWrap.classList.toggle('hidden', sel.value !== 'custom');
+      recalculate();
+    }
+
+    function onShippingToggle() {
+      const checked = document.getElementById('toggle-shipping').checked;
+      state.shippingOverride = checked;
+      const badge = document.getElementById('shipping-mode-badge');
+      badge.textContent = 'Manual';
+      badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800';
+      document.getElementById('shipping-weight-box').classList.toggle('hidden', !checked);
+      recalculate();
+    }
+
+    function onShippingWeightChange() {
+      const sel = document.getElementById('select-shipping-cost');
+      document.getElementById('custom-shipping-wrapper').classList.toggle('hidden', sel.value !== 'custom');
+      recalculate();
+    }
+
+    function toggleAdvanced() {
+      const panel = document.getElementById('advanced-panel');
+      const icon = document.getElementById('adv-chevron');
+      panel.classList.toggle('hidden');
+      icon.classList.toggle('rotate-180');
+    }
+
+    function onTaxRegimeChange() {
+      const val = document.getElementById('select-tax-regime').value;
+      const taxInput = document.getElementById('input-tax-pct');
+      if (val !== 'custom') {
+        taxInput.value = val;
+      }
+      recalculate();
+    }
+
+    // ================================================================
+    // 3. MOTOR DE CÁLCULO DE TARIFAS MERCADO LIBRE ARGENTINA (2026)
+    // ================================================================
+    function getParameters() {
+      const catSelect = document.getElementById('select-category');
+      const selectedOption = catSelect.options[catSelect.selectedIndex];
+      const isSupermarket = selectedOption.getAttribute('data-super') === 'true';
+      
+      let baseCommPct = catSelect.value === 'custom' 
+        ? (parseFloat(document.getElementById('input-custom-cat').value) || 0)
+        : parseFloat(catSelect.value);
+
+      const installmentsPct = parseFloat(document.getElementById('select-listing-type').value) || 0;
+      const totalMlPct = baseCommPct + installmentsPct;
+
+      // Promociones / Ofertas
+      const promoPct = Math.min(85, Math.max(0, parseFloat(document.getElementById('input-promo-pct').value) || 0));
+
+      // Publicidad Mercado Ads (% ACOS o CPA fijo)
+      const adsPct = state.adsMode === 'pct' ? (parseFloat(document.getElementById('input-ads-pct').value) || 0) : 0;
+      const adsFixed = state.adsMode === 'fixed' ? (parseFloat(document.getElementById('input-ads-fixed').value) || 0) : 0;
+
+      const taxPct = parseFloat(document.getElementById('input-tax-pct').value) || 0;
+      const packagingCost = parseFloat(document.getElementById('input-packaging').value) || 0;
+
+      // Envío gratis según peso y descuento por reputación
+      const shipSel = document.getElementById('select-shipping-cost');
+      const repMult = parseFloat(document.getElementById('select-reputation').value) || 0.50;
+      const shippingUnitCost = shipSel.value === 'custom'
+        ? (parseFloat(document.getElementById('input-custom-shipping').value) || 0)
+        : Math.round(parseFloat(shipSel.value) * repMult);
+
+      return {
+        isSupermarket,
+        baseCommPct,
+        installmentsPct,
+        totalMlPct,
+        promoPct,
+        adsMode: state.adsMode,
+        adsPct,
+        adsFixed,
+        taxPct,
+        packagingCost,
+        shippingUnitCost
+      };
+    }
+
+    // Calcula el costo fijo por unidad según el precio FINAL de publicación (Reglas 2026)
+    function getFixedFee(finalPrice, isSupermarket) {
+      if (isSupermarket) return 0;
+      if (finalPrice <= 0) return 0;
+      if (finalPrice <= state.tiers.t1Max) return state.tiers.t1Fee;
+      if (finalPrice <= state.tiers.t2Max) return state.tiers.t2Fee;
+      if (finalPrice <= state.tiers.t3Max) return state.tiers.t3Fee;
+      return 0; // Desde $33.000 es $0
+    }
+
+    // Determina si aplica envío gratis a cargo del vendedor según el precio FINAL al comprador
+    function isFreeShippingApplied(finalPrice) {
+      if (state.shippingOverride !== null) {
+        return state.shippingOverride;
+      }
+      return finalPrice >= state.tiers.freeShippingThreshold;
+    }
+
+    // Evalúa una venta completa dado un Precio Final al comprador (P_final) y un costo de producto C
+    function evaluateSale(finalPrice, C, params) {
+      // Precio de Lista (tachado) necesario para llegar a finalPrice con el descuento promoPct
+      const promoFactor = 1 - (params.promoPct / 100);
+      const listPrice = (params.promoPct > 0 && promoFactor > 0)
+        ? Math.ceil(finalPrice / promoFactor)
+        : finalPrice;
+      const promoDiscountAmount = Math.max(0, listPrice - finalPrice);
+
+      const fixedFee = getFixedFee(finalPrice, params.isSupermarket);
+      const applyShipping = isFreeShippingApplied(finalPrice);
+      const shippingFee = applyShipping ? params.shippingUnitCost : 0;
+
+      // Todas las comisiones, ads % e impuestos aplican sobre el Precio Final al Comprador
+      const mlCommAmount = finalPrice * (params.totalMlPct / 100);
+      const adsAmount = params.adsMode === 'pct'
+        ? finalPrice * (params.adsPct / 100)
+        : params.adsFixed;
+      const taxAmount = finalPrice * (params.taxPct / 100);
+
+      const payout = finalPrice - mlCommAmount - fixedFee - shippingFee - adsAmount - taxAmount;
+      const totalCost = C + params.packagingCost;
+      const netProfit = payout - totalCost;
+
+      const marginOnSale = finalPrice > 0 ? (netProfit / finalPrice) * 100 : 0;
+      const roiOnCost = totalCost > 0 ? (netProfit / totalCost) * 100 : 0;
+
+      return {
+        listPrice,
+        promoPct: params.promoPct,
+        promoDiscountAmount,
+        price: finalPrice,
+        productCost: C,
+        packagingCost: params.packagingCost,
+        totalCost,
+        mlCommPct: params.totalMlPct,
+        mlCommAmount,
+        fixedFee,
+        applyShipping,
+        shippingFee,
+        adsMode: params.adsMode,
+        adsPct: params.adsPct,
+        adsAmount,
+        taxPct: params.taxPct,
+        taxAmount,
+        payout,
+        netProfit,
+        marginOnSale,
+        roiOnCost
+      };
+    }
+
+    // Resuelve el Precio Final al Comprador exacto evaluando todos los tramos discontinuos de ML
+    // (El Precio de Lista se deriva luego como P_final / (1 - promoPct/100))
+    function solveRequiredPrice(C, params) {
+      const marginVal = parseFloat(document.getElementById('input-margin').value) || 0;
+      const totalCost = C + params.packagingCost + params.adsFixed;
+
+      // Porcentaje total variable descontado sobre el precio final P_final
+      let variableDeductionRate = (params.totalMlPct + params.taxPct + params.adsPct) / 100;
+      let targetProfitFixed = 0;
+
+      if (state.marginType === 'fixed') {
+        targetProfitFixed = marginVal;
+      } else if (state.marginBase === 'cost') {
+        // Ganancia deseada = % sobre el costo base del producto + embalaje
+        targetProfitFixed = (C + params.packagingCost) * (marginVal / 100);
+      } else {
+        // Ganancia deseada = % sobre el precio final de venta
+        variableDeductionRate += (marginVal / 100);
+      }
+
+      if (variableDeductionRate >= 0.98) {
+        return Math.max(totalCost * 2, 1000);
+      }
+
+      const denominator = 1 - variableDeductionRate;
+
+      const scenarios = [
+        { min: 1, max: state.tiers.t1Max, fixed: params.isSupermarket ? 0 : state.tiers.t1Fee, ship: state.shippingOverride === true ? params.shippingUnitCost : 0 },
+        { min: state.tiers.t1Max + 1, max: state.tiers.t2Max, fixed: params.isSupermarket ? 0 : state.tiers.t2Fee, ship: state.shippingOverride === true ? params.shippingUnitCost : 0 },
+        { min: state.tiers.t2Max + 1, max: state.tiers.t3Max, fixed: params.isSupermarket ? 0 : state.tiers.t3Fee, ship: state.shippingOverride === true ? params.shippingUnitCost : 0 },
+        { min: state.tiers.freeShippingThreshold, max: Infinity, fixed: 0, ship: state.shippingOverride === false ? 0 : params.shippingUnitCost }
+      ];
+
+      let validCandidates = [];
+
+      for (const sc of scenarios) {
+        const rawP = (totalCost + targetProfitFixed + sc.fixed + sc.ship) / denominator;
+        const roundedP = Math.ceil(rawP);
+
+        if (roundedP >= sc.min && roundedP <= sc.max) {
+          validCandidates.push(roundedP);
+        } else if (roundedP < sc.min && sc.min !== Infinity) {
+          const evalFloor = evaluateSale(sc.min, C, params);
+          const targetP = (state.marginType === 'pct' && state.marginBase === 'sale')
+            ? sc.min * (marginVal / 100) 
+            : targetProfitFixed;
+          if (evalFloor.netProfit >= targetP - 1) {
+            validCandidates.push(sc.min);
+          }
+        }
+      }
+
+      if (validCandidates.length > 0) {
+        return Math.min(...validCandidates);
+      }
+
+      const fallbackShip = state.shippingOverride === false ? 0 : params.shippingUnitCost;
+      return Math.ceil((totalCost + targetProfitFixed + fallbackShip) / denominator);
+    }
+
+    // ================================================================
+    // 4. ACTUALIZACIÓN DE INTERFAZ Y ALERTAS INTELIGENTES
+    // ================================================================
+    function recalculate() {
+      const params = getParameters();
+      let finalP = 0;
+      let C = 0;
+
+      if (state.activeTab === 'sim') {
+        const rawInputPrice = parseFloat(document.getElementById('input-pub-price').value) || 0;
+        C = parseFloat(document.getElementById('input-sim-cost').value) || 0;
+        if (state.simPriceType === 'list' && params.promoPct > 0) {
+          finalP = Math.round(rawInputPrice * (1 - params.promoPct / 100));
+        } else {
+          finalP = rawInputPrice;
+        }
+      } else {
+        C = parseFloat(document.getElementById('input-cost').value) || 0;
+        finalP = solveRequiredPrice(C, params);
+      }
+
+      // Sincronizar visualmente el toggle automático de envío gratis según el Precio Final
+      const toggleShip = document.getElementById('toggle-shipping');
+      const weightBox = document.getElementById('shipping-weight-box');
+      if (state.shippingOverride === null) {
+        const autoShip = finalP >= state.tiers.freeShippingThreshold;
+        toggleShip.checked = autoShip;
+        weightBox.classList.toggle('hidden', !autoShip);
+      }
+
+      const res = evaluateSale(finalP, C, params);
+      // Si en simulación ingresó Precio de Lista exacto, respetarlo en display
+      if (state.activeTab === 'sim' && state.simPriceType === 'list' && params.promoPct > 0) {
+        res.listPrice = parseFloat(document.getElementById('input-pub-price').value) || res.listPrice;
+        res.promoDiscountAmount = Math.max(0, res.listPrice - res.price);
+      }
+      state.lastResult = res;
+
+      // Mostrar u ocultar bloque de Precio de Lista (Tachado)
+      const listPriceBox = document.getElementById('res-list-price-box');
+      const copyBtnText = document.getElementById('copy-btn-text');
+      if (res.promoPct > 0) {
+        listPriceBox.classList.remove('hidden');
+        document.getElementById('res-list-price').textContent = formatARS(res.listPrice);
+        document.getElementById('res-promo-tag').textContent = `-${res.promoPct}% OFF`;
+        copyBtnText.textContent = 'Copiar Lista';
+      } else {
+        listPriceBox.classList.add('hidden');
+        copyBtnText.textContent = 'Copiar';
+      }
+
+      // Actualizar precios principales
+      document.getElementById('res-pub-price').textContent = formatARS(res.price);
+      document.getElementById('res-effective-rate').textContent = 
+        `Comisión total ML: ${res.mlCommPct.toFixed(1)}%` + (res.fixedFee > 0 ? ` + ${formatARS(res.fixedFee)} fijo` : '');
+
+      // KPIs de rentabilidad
+      const profitEl = document.getElementById('res-net-profit');
+      profitEl.textContent = formatARS(res.netProfit);
+      profitEl.className = `block text-base font-extrabold mt-0.5 ${res.netProfit >= 0 ? 'text-[#00A650]' : 'text-red-600'}`;
+
+      document.getElementById('res-margin-sale').textContent = `${res.marginOnSale.toFixed(1)}%`;
+      document.getElementById('res-roi-cost').textContent = `${res.roiOnCost.toFixed(1)}%`;
+      document.getElementById('res-payout-label').textContent = `Recibís en cuenta: ${formatARS(res.payout)}`;
+
+      // Actualizar gráfico de barras apiladas (incluyendo Ads separado de Impuestos)
+      if (res.price > 0) {
+        const pCost = Math.max(0, Math.min(100, (res.totalCost / res.price) * 100));
+        const pComm = Math.max(0, Math.min(100, (res.mlCommAmount / res.price) * 100));
+        const pFixedShip = Math.max(0, Math.min(100, ((res.fixedFee + res.shippingFee) / res.price) * 100));
+        const pAds = Math.max(0, Math.min(100, (res.adsAmount / res.price) * 100));
+        const pTax = Math.max(0, Math.min(100, (res.taxAmount / res.price) * 100));
+        const pProfit = Math.max(0, 100 - (pCost + pComm + pFixedShip + pAds + pTax));
+
+        document.getElementById('bar-cost').style.width = `${pCost}%`;
+        document.getElementById('bar-commission').style.width = `${pComm}%`;
+        document.getElementById('bar-fixed-ship').style.width = `${pFixedShip}%`;
+        document.getElementById('bar-ads').style.width = `${pAds}%`;
+        document.getElementById('bar-taxes').style.width = `${pTax}%`;
+        document.getElementById('bar-profit').style.width = `${pProfit}%`;
+      } else {
+        ['bar-cost', 'bar-commission', 'bar-fixed-ship', 'bar-ads', 'bar-taxes', 'bar-profit'].forEach(id => {
+          document.getElementById(id).style.width = '0%';
+        });
+      }
+
+      // Actualizar desglose detallado
+      const detListRow = document.getElementById('det-list-price-row');
+      const detPromoRow = document.getElementById('det-promo-discount-row');
+      if (res.promoPct > 0) {
+        detListRow.classList.remove('hidden');
+        detPromoRow.classList.remove('hidden');
+        document.getElementById('det-list-price').textContent = formatARS(res.listPrice);
+        document.getElementById('det-promo-label').textContent = `Descuento Promoción (-${res.promoPct}%)`;
+        document.getElementById('det-promo-discount').textContent = `-${formatARS(res.promoDiscountAmount)}`;
+      } else {
+        detListRow.classList.add('hidden');
+        detPromoRow.classList.add('hidden');
+      }
+
+      document.getElementById('det-price').textContent = formatARS(res.price);
+      document.getElementById('det-comm-label').textContent = `Comisión ML + Cuotas (${res.mlCommPct.toFixed(1)}%)`;
+      document.getElementById('det-comm').textContent = `-${formatARS(res.mlCommAmount)}`;
+      
+      document.getElementById('det-fixed-label').textContent = params.isSupermarket 
+        ? 'Costo fijo (Supermercado exento)' 
+        : 'Costo fijo por unidad (Tramo 2026)';
+      document.getElementById('det-fixed').textContent = `-${formatARS(res.fixedFee)}`;
+
+      const shipRow = document.getElementById('det-shipping-row');
+      shipRow.classList.toggle('hidden', !res.applyShipping);
+      document.getElementById('det-shipping').textContent = `-${formatARS(res.shippingFee)}`;
+
+      const adsRow = document.getElementById('det-ads-row');
+      adsRow.classList.toggle('hidden', res.adsAmount <= 0);
+      document.getElementById('det-ads-label').textContent = res.adsMode === 'pct'
+        ? `Publicidad Mercado Ads (${res.adsPct.toFixed(1)}% ACOS)`
+        : 'Publicidad Mercado Ads (CPA fijo)';
+      document.getElementById('det-ads').textContent = `-${formatARS(res.adsAmount)}`;
+
+      const taxRow = document.getElementById('det-taxes-row');
+      taxRow.classList.toggle('hidden', res.taxAmount <= 0);
+      document.getElementById('det-taxes-label').textContent = `Retenciones / Impuestos (${res.taxPct.toFixed(1)}%)`;
+      document.getElementById('det-taxes').textContent = `-${formatARS(res.taxAmount)}`;
+
+      document.getElementById('det-payout').textContent = formatARS(res.payout);
+      document.getElementById('det-cost').textContent = `-${formatARS(res.totalCost)}`;
+      
+      const detProfitEl = document.getElementById('det-profit');
+      detProfitEl.textContent = formatARS(res.netProfit);
+      detProfitEl.className = `text-sm font-extrabold ${res.netProfit >= 0 ? 'text-[#00A650]' : 'text-red-600'}`;
+
+      // Verificar Alertas Inteligentes de Tramos (basadas en Precio Final al Comprador)
+      checkSmartTrancheAlert(res, C, params);
+    }
+
+    function checkSmartTrancheAlert(res, C, params) {
+      const alertBox = document.getElementById('smart-alert');
+      const alertText = document.getElementById('smart-alert-text');
+      const alertBtn = document.getElementById('smart-alert-btn');
+      alertBox.classList.add('hidden');
+      state.smartSuggestionPrice = null;
+
+      if (params.isSupermarket || res.price <= 0) return;
+
+      // Caso 1: Precio Final cayó justo arriba de $15.000
+      if (res.price > state.tiers.t1Max && res.price <= state.tiers.t1Max + 1800) {
+        const altPrice = state.tiers.t1Max;
+        const altEval = evaluateSale(altPrice, C, params);
+        if (altEval.netProfit > res.netProfit) {
+          state.smartSuggestionPrice = altPrice;
+          alertText.innerHTML = `Con precio final <strong>${formatARS(res.price)}</strong> pagás <strong>${formatARS(state.tiers.t2Fee)}</strong> de costo fijo. Bajando el final a <strong>${formatARS(altPrice)}</strong>${res.promoPct > 0 ? ` (Lista: ${formatARS(altEval.listPrice)})` : ''}, pagás solo <strong>${formatARS(state.tiers.t1Fee)}</strong> y ganás <strong>${formatARS(altEval.netProfit)}</strong>.`;
+          alertBtn.textContent = `Ajustar final a ${formatARS(altPrice)}`;
+          alertBox.classList.remove('hidden');
+          return;
+        }
+      }
+
+      // Caso 2: Precio Final cayó justo arriba de $25.000
+      if (res.price > state.tiers.t2Max && res.price <= state.tiers.t2Max + 850) {
+        const altPrice = state.tiers.t2Max;
+        const altEval = evaluateSale(altPrice, C, params);
+        if (altEval.netProfit > res.netProfit) {
+          state.smartSuggestionPrice = altPrice;
+          alertText.innerHTML = `Con precio final <strong>${formatARS(res.price)}</strong> saltás a <strong>${formatARS(state.tiers.t3Fee)}</strong> de costo fijo. Bajando el final a <strong>${formatARS(altPrice)}</strong>${res.promoPct > 0 ? ` (Lista: ${formatARS(altEval.listPrice)})` : ''}, pagás <strong>${formatARS(state.tiers.t2Fee)}</strong> y ganás <strong>${formatARS(altEval.netProfit)}</strong>.`;
+          alertBtn.textContent = `Ajustar final a ${formatARS(altPrice)}`;
+          alertBox.classList.remove('hidden');
+          return;
+        }
+      }
+
+      // Caso 3: Precio Final cayó justo arriba de $33.000 (se activa envío gratis obligatorio)
+      if (res.price >= state.tiers.freeShippingThreshold && res.price <= state.tiers.freeShippingThreshold + 5500 && state.shippingOverride === null) {
+        const altPrice = state.tiers.t3Max;
+        const altEval = evaluateSale(altPrice, C, params);
+        if (altEval.netProfit > res.netProfit) {
+          state.smartSuggestionPrice = altPrice;
+          alertText.innerHTML = `Desde <strong>${formatARS(state.tiers.freeShippingThreshold)}</strong> de precio final se activa envío gratis obligatorio (${formatARS(params.shippingUnitCost)}). Bajando el final a <strong>${formatARS(altPrice)}</strong>${res.promoPct > 0 ? ` (Lista: ${formatARS(altEval.listPrice)})` : ''}, evitás el envío y ganás <strong>${formatARS(altEval.netProfit)}</strong>.`;
+          alertBtn.textContent = `Ajustar final a ${formatARS(altPrice)}`;
+          alertBox.classList.remove('hidden');
+          return;
+        }
+      }
+    }
+
+    function applySmartOptimization() {
+      if (!state.smartSuggestionPrice) return;
+      const currentCost = state.activeTab === 'calc'
+        ? document.getElementById('input-cost').value
+        : document.getElementById('input-sim-cost').value;
+      switchTab('sim');
+      setSimPriceType('final');
+      document.getElementById('input-pub-price').value = state.smartSuggestionPrice;
+      document.getElementById('input-sim-cost').value = currentCost;
+      recalculate();
+      showToast(`Precio final optimizado a ${formatARS(state.smartSuggestionPrice)}`, 'success');
+    }
+
+    // ================================================================
+    // 5. COPIAR PRECIO, GUARDAR HISTORIAL Y CONFIGURACIÓN
+    // ================================================================
+    function copySuggestedPrice() {
+      if (!state.lastResult) return;
+      // Si hay promoción activa, copia el Precio de Lista (que es el que se carga en ML para aplicarle descuento)
+      const priceToCopy = state.lastResult.promoPct > 0 ? state.lastResult.listPrice : state.lastResult.price;
+      const rawPrice = Math.round(priceToCopy).toString();
+      
+      const tempInput = document.createElement('input');
+      tempInput.value = rawPrice;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      const labelMsg = state.lastResult.promoPct > 0
+        ? `Precio de Lista ${formatARS(priceToCopy)} copiado`
+        : `Precio ${formatARS(priceToCopy)} copiado`;
+      showToast(labelMsg, 'success');
+    }
+
+    // Calcula el costo fijo por unidad según el precio de publicación (Reglas Sep-2026)
+    function getFixedFee(price, isSupermarket) {
+      if (isSupermarket) return 0;
+      if (price <= 0) return 0;
+      if (price <= state.tiers.t1Max) return state.tiers.t1Fee;
+      if (price <= state.tiers.t2Max) return state.tiers.t2Fee;
+      if (price <= state.tiers.t3Max) return state.tiers.t3Fee;
+      return 0; // Desde $33.000 es $0
+    }
+
+    // Determina si aplica envío gratis a cargo del vendedor para un precio dado
+    function isFreeShippingApplied(price) {
+      if (state.shippingOverride !== null) {
+        return state.shippingOverride;
+      }
+      return price >= state.tiers.freeShippingThreshold;
+    }
+
+    // Evalúa una venta completa dado un precio de publicación P y un costo de producto C
+    function evaluateSale(P, C, params) {
+      const fixedFee = getFixedFee(P, params.isSupermarket);
+      const applyShipping = isFreeShippingApplied(P);
+      const shippingFee = applyShipping ? params.shippingUnitCost : 0;
+
+      const mlCommAmount = P * (params.totalMlPct / 100);
+      const taxAmount = P * (params.taxPct / 100);
+      const adsAmount = P * (params.adsPct / 100);
+
+      const payout = P - mlCommAmount - fixedFee - shippingFee - taxAmount - adsAmount;
+      const totalCost = C + params.packagingCost;
+      const netProfit = payout - totalCost;
+
+      const marginOnSale = P > 0 ? (netProfit / P) * 100 : 0;
+      const roiOnCost = totalCost > 0 ? (netProfit / totalCost) * 100 : 0;
+
+      return {
+        price: P,
+        productCost: C,
+        packagingCost: params.packagingCost,
+        totalCost,
+        mlCommPct: params.totalMlPct,
+        mlCommAmount,
+        fixedFee,
+        applyShipping,
+        shippingFee,
+        taxAndAdsAmount: taxAmount + adsAmount,
+        payout,
+        netProfit,
+        marginOnSale,
+        roiOnCost
+      };
+    }
+
+    // Resuelve el precio de publicación exacto evaluando todos los tramos discontinuos de ML
+    function solveRequiredPrice(C, params) {
+      const marginVal = parseFloat(document.getElementById('input-margin').value) || 0;
+      const totalCost = C + params.packagingCost;
+
+      // Porcentaje total variable descontado sobre el precio P
+      let variableDeductionRate = (params.totalMlPct + params.taxPct + params.adsPct) / 100;
+      let targetProfitFixed = 0;
+
+      if (state.marginType === 'fixed') {
+        targetProfitFixed = marginVal;
+      } else if (state.marginBase === 'cost') {
+        // Ganancia deseada = % sobre el costo total
+        targetProfitFixed = totalCost * (marginVal / 100);
+      } else {
+        // Ganancia deseada = % sobre el precio de venta final
+        variableDeductionRate += (marginVal / 100);
+      }
+
+      // Evitar división por cero o tasa >= 100%
+      if (variableDeductionRate >= 0.98) {
+        return Math.max(totalCost * 2, 1000);
+      }
+
+      const denominator = 1 - variableDeductionRate;
+
+      // Evaluamos candidatos en cada tramo posible para encontrar el precio exacto consistente
+      // Tramos: [0..14999], [15000..23999], [24000..32999], [33000..inf]
+      const scenarios = [
+        { min: 1, max: state.tiers.t1Max, fixed: params.isSupermarket ? 0 : state.tiers.t1Fee, ship: state.shippingOverride === true ? params.shippingUnitCost : 0 },
+        { min: state.tiers.t1Max + 1, max: state.tiers.t2Max, fixed: params.isSupermarket ? 0 : state.tiers.t2Fee, ship: state.shippingOverride === true ? params.shippingUnitCost : 0 },
+        { min: state.tiers.t2Max + 1, max: state.tiers.t3Max, fixed: params.isSupermarket ? 0 : state.tiers.t3Fee, ship: state.shippingOverride === true ? params.shippingUnitCost : 0 },
+        { min: state.tiers.freeShippingThreshold, max: Infinity, fixed: 0, ship: state.shippingOverride === false ? 0 : params.shippingUnitCost }
+      ];
+
+      let validCandidates = [];
+
+      for (const sc of scenarios) {
+        const rawP = (totalCost + targetProfitFixed + sc.fixed + sc.ship) / denominator;
+        const roundedP = Math.ceil(rawP);
+
+        if (roundedP >= sc.min && roundedP <= sc.max) {
+          validCandidates.push(roundedP);
+        } else if (roundedP < sc.min && sc.min !== Infinity) {
+          // Si el cálculo cae por debajo del inicio del tramo, el piso del tramo cumple o supera la ganancia
+          const evalFloor = evaluateSale(sc.min, C, params);
+          const targetP = state.marginType === 'sale' && state.marginType === 'pct' 
+            ? sc.min * (marginVal / 100) 
+            : targetProfitFixed;
+          if (evalFloor.netProfit >= targetP - 1) {
+            validCandidates.push(sc.min);
+          }
+        }
+      }
+
+      if (validCandidates.length > 0) {
+        return Math.min(...validCandidates);
+      }
+
+      // Fallback algebraico directo
+      const fallbackShip = state.shippingOverride === false ? 0 : params.shippingUnitCost;
+      return Math.ceil((totalCost + targetProfitFixed + fallbackShip) / denominator);
+    }
+
+    // ================================================================
+    // 4. ACTUALIZACIÓN DE INTERFAZ Y ALERTAS INTELIGENTES
+    // ================================================================
+    function recalculate() {
+      const params = getParameters();
+      let P = 0;
+      let C = 0;
+
+      if (state.activeTab === 'sim') {
+        P = parseFloat(document.getElementById('input-pub-price').value) || 0;
+        C = parseFloat(document.getElementById('input-sim-cost').value) || 0;
+      } else {
+        C = parseFloat(document.getElementById('input-cost').value) || 0;
+        P = solveRequiredPrice(C, params);
+      }
+
+      // Sincronizar visualmente el toggle automático de envío gratis si no fue forzado manualmente
+      const toggleShip = document.getElementById('toggle-shipping');
+      const weightBox = document.getElementById('shipping-weight-box');
+      if (state.shippingOverride === null) {
+        const autoShip = P >= state.tiers.freeShippingThreshold;
+        toggleShip.checked = autoShip;
+        weightBox.classList.toggle('hidden', !autoShip);
+      }
+
+      const res = evaluateSale(P, C, params);
+      state.lastResult = res;
+
+      // Actualizar precios principales
+      document.getElementById('res-pub-price').textContent = formatARS(res.price);
+      document.getElementById('res-effective-rate').textContent = 
+        `Comisión total ML: ${res.mlCommPct.toFixed(1)}%` + (res.fixedFee > 0 ? ` + ${formatARS(res.fixedFee)} fijo` : '');
+
+      // KPIs de rentabilidad
+      const profitEl = document.getElementById('res-net-profit');
+      profitEl.textContent = formatARS(res.netProfit);
+      profitEl.className = `block text-base font-extrabold mt-0.5 ${res.netProfit >= 0 ? 'text-[#00A650]' : 'text-red-600'}`;
+
+      document.getElementById('res-margin-sale').textContent = `${res.marginOnSale.toFixed(1)}%`;
+      document.getElementById('res-roi-cost').textContent = `${res.roiOnCost.toFixed(1)}%`;
+      document.getElementById('res-payout-label').textContent = `Recibís en cuenta: ${formatARS(res.payout)}`;
+
+      // Actualizar gráfico de barras apiladas
+      if (res.price > 0) {
+        const pCost = Math.max(0, Math.min(100, (res.totalCost / res.price) * 100));
+        const pComm = Math.max(0, Math.min(100, (res.mlCommAmount / res.price) * 100));
+        const pFixedShip = Math.max(0, Math.min(100, ((res.fixedFee + res.shippingFee) / res.price) * 100));
+        const pTax = Math.max(0, Math.min(100, (res.taxAndAdsAmount / res.price) * 100));
+        const pProfit = Math.max(0, 100 - (pCost + pComm + pFixedShip + pTax));
+
+        document.getElementById('bar-cost').style.width = `${pCost}%`;
+        document.getElementById('bar-commission').style.width = `${pComm}%`;
+        document.getElementById('bar-fixed-ship').style.width = `${pFixedShip}%`;
+        document.getElementById('bar-taxes').style.width = `${pTax}%`;
+        document.getElementById('bar-profit').style.width = `${pProfit}%`;
+      } else {
+        ['bar-cost', 'bar-commission', 'bar-fixed-ship', 'bar-taxes', 'bar-profit'].forEach(id => {
+          document.getElementById(id).style.width = '0%';
+        });
+      }
+
+      // Actualizar desglose detallado
+      document.getElementById('det-price').textContent = formatARS(res.price);
+      document.getElementById('det-comm-label').textContent = `Comisión ML + Cuotas (${res.mlCommPct.toFixed(1)}%)`;
+      document.getElementById('det-comm').textContent = `-${formatARS(res.mlCommAmount)}`;
+      
+      document.getElementById('det-fixed-label').textContent = params.isSupermarket 
+        ? 'Costo fijo (Supermercado exento)' 
+        : 'Costo fijo por unidad (Tramo 2026)';
+      document.getElementById('det-fixed').textContent = `-${formatARS(res.fixedFee)}`;
+
+      const shipRow = document.getElementById('det-shipping-row');
+      shipRow.classList.toggle('hidden', !res.applyShipping);
+      document.getElementById('det-shipping').textContent = `-${formatARS(res.shippingFee)}`;
+
+      const taxRow = document.getElementById('det-taxes-row');
+      taxRow.classList.toggle('hidden', res.taxAndAdsAmount <= 0);
+      document.getElementById('det-taxes').textContent = `-${formatARS(res.taxAndAdsAmount)}`;
+
+      document.getElementById('det-payout').textContent = formatARS(res.payout);
+      document.getElementById('det-cost').textContent = `-${formatARS(res.totalCost)}`;
+      
+      const detProfitEl = document.getElementById('det-profit');
+      detProfitEl.textContent = formatARS(res.netProfit);
+      detProfitEl.className = `text-sm font-extrabold ${res.netProfit >= 0 ? 'text-[#00A650]' : 'text-red-600'}`;
+
+      // Verificar Alertas Inteligentes de Tramos
+      checkSmartTrancheAlert(res, C, params);
+    }
+
+    function checkSmartTrancheAlert(res, C, params) {
+      const alertBox = document.getElementById('smart-alert');
+      const alertText = document.getElementById('smart-alert-text');
+      const alertBtn = document.getElementById('smart-alert-btn');
+      alertBox.classList.add('hidden');
+      state.smartSuggestionPrice = null;
+
+      if (params.isSupermarket || res.price <= 0) return;
+
+      // Caso 1: Cayó justo arriba de $15.000 (ej. $15.000 a $16.800) -> bajar a $14.999 ahorra $1.410 de costo fijo
+      if (res.price > state.tiers.t1Max && res.price <= state.tiers.t1Max + 1800) {
+        const altPrice = state.tiers.t1Max;
+        const altEval = evaluateSale(altPrice, C, params);
+        if (altEval.netProfit > res.netProfit) {
+          state.smartSuggestionPrice = altPrice;
+          alertText.innerHTML = `A <strong>${formatARS(res.price)}</strong> pagás <strong>${formatARS(state.tiers.t2Fee)}</strong> de costo fijo. Si lo bajás a <strong>${formatARS(altPrice)}</strong>, pagás solo <strong>${formatARS(state.tiers.t1Fee)}</strong> y tu ganancia sube a <strong>${formatARS(altEval.netProfit)}</strong> (+${formatARS(altEval.netProfit - res.netProfit)}).`;
+          alertBtn.textContent = `Ajustar a ${formatARS(altPrice)}`;
+          alertBox.classList.remove('hidden');
+          return;
+        }
+      }
+
+      // Caso 2: Cayó justo arriba de $24.000 (ej. $24.000 a $24.800) -> bajar a $23.999 ahorra $580 de costo fijo
+      if (res.price > state.tiers.t2Max && res.price <= state.tiers.t2Max + 850) {
+        const altPrice = state.tiers.t2Max;
+        const altEval = evaluateSale(altPrice, C, params);
+        if (altEval.netProfit > res.netProfit) {
+          state.smartSuggestionPrice = altPrice;
+          alertText.innerHTML = `A <strong>${formatARS(res.price)}</strong> saltás al tramo de <strong>${formatARS(state.tiers.t3Fee)}</strong> de costo fijo. Bajándolo a <strong>${formatARS(altPrice)}</strong> pagás <strong>${formatARS(state.tiers.t2Fee)}</strong> y ganás <strong>${formatARS(altEval.netProfit)}</strong>.`;
+          alertBtn.textContent = `Ajustar a ${formatARS(altPrice)}`;
+          alertBox.classList.remove('hidden');
+          return;
+        }
+      }
+
+      // Caso 3: Cayó justo arriba de $33.000 (se activa envío gratis obligatorio de ~$7.790) -> bajar a $32.999
+      if (res.price >= state.tiers.freeShippingThreshold && res.price <= state.tiers.freeShippingThreshold + 5500 && state.shippingOverride === null) {
+        const altPrice = state.tiers.t3Max;
+        const altEval = evaluateSale(altPrice, C, params);
+        if (altEval.netProfit > res.netProfit) {
+          state.smartSuggestionPrice = altPrice;
+          alertText.innerHTML = `Desde <strong>${formatARS(state.tiers.freeShippingThreshold)}</strong> se activa el envío gratis obligatorio (${formatARS(params.shippingUnitCost)}). Si publicás a <strong>${formatARS(altPrice)}</strong>, evitás el envío obligatorio y ganás <strong>${formatARS(altEval.netProfit)}</strong>.`;
+          alertBtn.textContent = `Ajustar a ${formatARS(altPrice)}`;
+          alertBox.classList.remove('hidden');
+          return;
+        }
+      }
+    }
+
+    function applySmartOptimization() {
+      if (!state.smartSuggestionPrice) return;
+      switchTab('sim');
+      document.getElementById('input-pub-price').value = state.smartSuggestionPrice;
+      if (state.activeTab === 'calc') {
+        document.getElementById('input-sim-cost').value = document.getElementById('input-cost').value;
+      }
+      recalculate();
+      showToast(`Precio optimizado a ${formatARS(state.smartSuggestionPrice)}`, 'success');
+    }
+
+    // ================================================================
+    // 5. COPIAR PRECIO, GUARDAR HISTORIAL Y CONFIGURACIÓN
+    // ================================================================
+    function copySuggestedPrice() {
+      if (!state.lastResult) return;
+      const rawPrice = Math.round(state.lastResult.price).toString();
+      
+      // Uso de execCommand para compatibilidad garantizada en WebViews/iframes móviles
+      const tempInput = document.createElement('input');
+      tempInput.value = rawPrice;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      showToast(`Precio ${formatARS(state.lastResult.price)} copiado`, 'success');
+    }
+
+    function openSaveModal() {
+      document.getElementById('save-product-name').value = '';
+      document.getElementById('modal-save').classList.remove('hidden');
+      setTimeout(() => document.getElementById('save-product-name').focus(), 100);
+    }
+
+    function closeSaveModal() {
+      document.getElementById('modal-save').classList.add('hidden');
+    }
+
+    function confirmSaveSimulation() {
+      if (!state.lastResult) return;
+      const nameInput = document.getElementById('save-product-name').value.trim();
+      const name = nameInput || `Producto #${Math.floor(Math.random() * 900 + 100)}`;
+
+      const catSelect = document.getElementById('select-category');
+      const listSelect = document.getElementById('select-listing-type');
+
+      const record = {
+        id: Date.now(),
+        name,
+        date: new Date().toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit' }),
+        listPrice: state.lastResult.listPrice,
+        price: state.lastResult.price,
+        promoPct: state.lastResult.promoPct,
+        adsMode: state.lastResult.adsMode,
+        adsPct: state.lastResult.adsPct,
+        adsAmount: state.lastResult.adsAmount,
+        cost: state.lastResult.productCost,
+        netProfit: state.lastResult.netProfit,
+        marginOnSale: state.lastResult.marginOnSale,
+        roiOnCost: state.lastResult.roiOnCost,
+        categoryText: catSelect.options[catSelect.selectedIndex].text.split('(')[0].trim(),
+        listingText: listSelect.options[listSelect.selectedIndex].text.split('(')[0].trim(),
+        freeShipping: state.lastResult.applyShipping
+      };
+
+      const saved = JSON.parse(localStorage.getItem('ml_calc_ar_saved') || '[]');
+      saved.unshift(record);
+      localStorage.setItem('ml_calc_ar_saved', JSON.stringify(saved));
+
+      closeSaveModal();
+      renderSavedList();
+      showToast('Simulación guardada en historial', 'success');
+    }
+
+    function renderSavedList() {
+      const saved = JSON.parse(localStorage.getItem('ml_calc_ar_saved') || '[]');
+      const container = document.getElementById('saved-list');
+      const badge = document.getElementById('saved-badge');
+      const clearBtn = document.getElementById('btn-clear-saved');
+
+      if (saved.length > 0) {
+        badge.textContent = saved.length;
+        badge.classList.remove('hidden');
+        clearBtn.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+      }
+
+      if (saved.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-8 text-center border border-gray-100 space-y-2">
+            <div class="w-12 h-12 rounded-full bg-gray-100 text-gray-400 flex items-center justify-center mx-auto text-xl">
+              <i class="fa-regular fa-folder-open"></i>
+            </div>
+            <p class="text-sm font-bold text-gray-700">Todavía no guardaste productos</p>
+            <p class="text-xs text-gray-500">Calculá un precio y tocá "Guardar" para tener tu lista de precios a mano.</p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = saved.map(item => `
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-gray-100 space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <h4 class="text-sm font-extrabold text-gray-800">${escapeHTML(item.name)}</h4>
+                <span class="text-[10px] text-gray-400 font-medium">${item.date}</span>
+                ${item.promoPct > 0 ? `<span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-[#00A650]/15 text-[#00A650]">-${item.promoPct}% OFF</span>` : ''}
+                ${item.adsAmount > 0 ? `<span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-purple-100 text-purple-700">Ads ${item.adsMode === 'pct' ? item.adsPct + '%' : formatARS(item.adsAmount)}</span>` : ''}
+              </div>
+              <p class="text-[11px] text-gray-500 mt-0.5">${escapeHTML(item.categoryText)} • ${escapeHTML(item.listingText)} ${item.freeShipping ? '• <span class="text-[#00A650] font-semibold">Envío gratis</span>' : ''}</p>
+            </div>
+            <button onclick="deleteSavedItem(${item.id})" class="text-gray-400 hover:text-red-500 p-1.5 transition" title="Eliminar">
+              <i class="fa-solid fa-trash-can text-xs"></i>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 bg-gray-50 p-2 rounded-xl text-center">
+            <div>
+              <span class="block text-[9px] font-bold text-gray-400 uppercase">${item.promoPct > 0 ? 'Lista / Final' : 'Publicar a'}</span>
+              ${item.promoPct > 0 ? `<span class="block text-[10px] text-gray-400 line-through leading-none">${formatARS(item.listPrice)}</span>` : ''}
+              <span class="text-xs font-extrabold text-[#2D3277]">${formatARS(item.price)}</span>
+            </div>
+            <div>
+              <span class="block text-[9px] font-bold text-gray-400 uppercase">Costo</span>
+              <span class="text-xs font-bold text-gray-700">${formatARS(item.cost)}</span>
+            </div>
+            <div>
+              <span class="block text-[9px] font-bold text-gray-400 uppercase">Ganancia</span>
+              <span class="text-xs font-extrabold ${item.netProfit >= 0 ? 'text-[#00A650]' : 'text-red-600'}">${formatARS(item.netProfit)} (${item.roiOnCost.toFixed(0)}%)</span>
+            </div>
+          </div>
+
+          <div class="flex justify-end gap-2">
+            <button onclick="loadSavedIntoSimulator(${item.price}, ${item.cost}, ${item.promoPct || 0}, '${item.adsMode || 'pct'}', ${item.adsPct || 0}, ${item.adsAmount || 0})" class="px-3 py-1.5 bg-blue-50 text-[#3483FA] hover:bg-blue-100 font-bold text-[11px] rounded-lg transition">
+              Cargar en simulador <i class="fa-solid fa-arrow-right ml-1"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function loadSavedIntoSimulator(price, cost, promoPct = 0, adsMode = 'pct', adsPct = 0, adsAmount = 0) {
+      switchTab('sim');
+      setSimPriceType('final');
+      document.getElementById('input-pub-price').value = Math.round(price);
+      document.getElementById('input-sim-cost').value = Math.round(cost);
+      setPromoPct(promoPct);
+      setAdsMode(adsMode);
+      if (adsMode === 'pct') {
+        setAdsPct(adsPct);
+      } else {
+        document.getElementById('input-ads-fixed').value = Math.round(adsAmount);
+      }
+      recalculate();
+      showToast('Simulación cargada', 'info');
+    }
+
+    function deleteSavedItem(id) {
+      const saved = JSON.parse(localStorage.getItem('ml_calc_ar_saved') || '[]');
+      const filtered = saved.filter(i => i.id !== id);
+      localStorage.setItem('ml_calc_ar_saved', JSON.stringify(filtered));
+      renderSavedList();
+      showToast('Elemento eliminado', 'info');
+    }
+
+    function clearAllSaved() {
+      localStorage.removeItem('ml_calc_ar_saved');
+      renderSavedList();
+      showToast('Historial vaciado', 'info');
+    }
+
+    // Modal de Configuración de Tramos 2026
+    function openConfigModal() {
+      document.getElementById('cfg-tier1').value = state.tiers.t1Fee;
+      document.getElementById('cfg-tier2').value = state.tiers.t2Fee;
+      document.getElementById('cfg-tier3').value = state.tiers.t3Fee;
+      document.getElementById('cfg-threshold').value = state.tiers.freeShippingThreshold;
+      document.getElementById('modal-config').classList.remove('hidden');
+    }
+
+    function closeConfigModal() {
+      document.getElementById('modal-config').classList.add('hidden');
+    }
+
+    function saveConfigTiers() {
+      state.tiers.t1Fee = parseFloat(document.getElementById('cfg-tier1').value) || 0;
+      state.tiers.t2Fee = parseFloat(document.getElementById('cfg-tier2').value) || 0;
+      state.tiers.t3Fee = parseFloat(document.getElementById('cfg-tier3').value) || 0;
+      const thresh = parseFloat(document.getElementById('cfg-threshold').value) || 33000;
+      state.tiers.t3Max = thresh - 1;
+      state.tiers.freeShippingThreshold = thresh;
+
+      document.getElementById('shipping-hint').textContent = `Obligatorio desde ${formatARS(thresh)}`;
+      localStorage.setItem('ml_calc_ar_tiers', JSON.stringify(state.tiers));
+      closeConfigModal();
+      recalculate();
+      showToast('Tarifas actualizadas', 'success');
+    }
+
+    function resetDefaultTiers() {
+      state.tiers = {
+        t1Max: 14999,
+        t1Fee: 1330,
+        t2Max: 24999,
+        t2Fee: 2740,
+        t3Max: 32999,
+        t3Fee: 3320,
+        freeShippingThreshold: 33000
+      };
+      localStorage.removeItem('ml_calc_ar_tiers');
+      openConfigModal();
+      recalculate();
+      showToast('Valores oficiales 2026 restaurados', 'info');
+    }
+
+    function loadSavedTiers() {
+      const stored = localStorage.getItem('ml_calc_ar_tiers');
+      if (stored) {
+        try {
+          state.tiers = { ...state.tiers, ...JSON.parse(stored) };
+          document.getElementById('shipping-hint').textContent = `Obligatorio desde ${formatARS(state.tiers.freeShippingThreshold)}`;
+        } catch (e) {}
+      }
+    }
+
+    // Descargar el archivo HTML autónomo para subirlo o generar APK
+    function downloadStandaloneHTML() {
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Calculadora-ML-AR-2026.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Archivo HTML descargado', 'success');
+    }
+
+    // Toast visual no intrusivo
+    let toastTimeout;
+    function showToast(msg, type = 'success') {
+      const toast = document.getElementById('toast');
+      const icon = document.getElementById('toast-icon');
+      const text = document.getElementById('toast-msg');
+
+      text.textContent = msg;
+      icon.className = type === 'success' 
+        ? 'fa-solid fa-circle-check text-[#00A650]' 
+        : 'fa-solid fa-circle-info text-[#FFE600]';
+
+      toast.classList.remove('opacity-0', '-translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', '-translate-y-2');
+      }, 2500);
+    }
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>'"]/g, tag => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        "'": '&#39;',
+        '"': '&quot;'
+      }[tag]));
+    }
+  </script>
+</body>
+</html>
